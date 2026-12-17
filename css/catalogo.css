@@ -93,31 +93,40 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 .card-preco{margin:0;font-size:14px;color:#4F4F4F}
 .card-preco s{color:var(--cinza2);margin-right:6px}
 
-/* faixa loja */
-.loja-faixa{background:var(--fundo2);display:grid;grid-template-columns:1fr 1fr}
-.loja-foto{position:relative;background:#CFC8BE;display:flex;align-items:center}
-.loja-foto img{width:100%;height:auto}
-.loja-txt{padding:80px 88px;display:flex;flex-direction:column;justify-content:center;gap:20px}
-.loja-txt h2{font-size:52px;line-height:1.04}
-.loja-txt p{margin:0;font-size:15px;line-height:1.7;max-width:440px}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.btn,.btn-out{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 30px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--tinta);transition:opacity .2s,background .2s,color .2s}
+/* visite a loja */
+.visita{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--fundo2);border-top:1px solid var(--linha)}
+.visita-foto{position:relative;background:#CFC8BE;display:flex;align-items:center}
+.visita-foto img{width:100%;height:auto;display:block}
+.visita-txt{padding:96px clamp(40px,7vw,112px);display:flex;flex-direction:column;justify-content:center}
+.visita-txt .etiqueta{margin-bottom:18px}
+.visita-txt h2{font-size:clamp(40px,4vw,56px);line-height:1.02;margin-bottom:40px;letter-spacing:-.005em}
+.info{margin:0 0 40px;border-top:1px solid var(--borda)}
+.info>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--borda)}
+.info dt{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza2);padding-top:3px}
+.info dd{margin:0;font-size:15px;line-height:1.55}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}
+.btn,.btn-out{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border:1px solid var(--tinta);transition:opacity .2s,background .2s,color .2s;white-space:nowrap}
 .btn{background:var(--tinta);color:#fff}
 .btn:hover{opacity:.85}
 .btn-out{background:transparent}
-.btn-out:hover{background:var(--tinta);color:#fff}
+@media (hover:hover){.btn-out:hover{background:var(--tinta);color:#fff}}
 .btn.cheio{width:100%}
 button.btn{font-family:inherit}
 
 /* rodapé */
-.rodape-in{max-width:1440px;margin:0 auto;padding:72px 40px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
-.rodape p{margin:0 0 8px;font-size:14px;line-height:1.6}
-.rod-marca{font-family:var(--serif);font-size:26px!important;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px!important}
-.rod-tit{font-size:11px!important;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px!important}
-.rodape a.cinza{font-size:14px;text-decoration:none}
+.rodape{border-top:1px solid var(--linha)}
+.rodape-in{max-width:1440px;margin:0 auto;padding:72px 40px 56px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.rod-marca{font-family:var(--serif);font-size:22px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 14px;padding-left:.02em}
+.rod-desc{margin:0;font-size:14px;line-height:1.7;color:var(--cinza);max-width:320px}
+.rod-col summary{list-style:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px;pointer-events:none}
+.rod-col summary::-webkit-details-marker{display:none}
+.rod-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rod-col li{font-size:14px;line-height:1.55;color:var(--cinza)}
+.rod-col a{color:var(--tinta);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+@media (hover:hover){.rod-col a:hover{background-size:100% 1px}}
 .rodape-base{max-width:1440px;margin:0 auto;padding:22px 40px 30px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--cinza2)}
-.by{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cinza2)}
-.by img{height:30px;width:auto}
+.by{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cinza2);font-size:11px}
+.by img{height:26px;width:auto}
 
 /* gavetas */
 .veu{position:fixed;inset:0;background:rgba(20,20,20,.38);z-index:40;animation:fd .3s ease}
@@ -229,12 +238,24 @@ button.btn{font-family:inherit}
   .card-nome,.card-preco{font-size:13px}
   .rapido{display:none}
   .vazio{padding:0 16px}
-  .loja-faixa{grid-template-columns:1fr}
-  .loja-txt{padding:40px 22px}
-  .loja-txt h2{font-size:34px}
-  .rodape-in{grid-template-columns:1fr 1fr;padding:44px 22px 24px;gap:28px}
-  .rodape-in>div:first-child{grid-column:1/-1}
-  .rodape-base{padding:18px 22px calc(28px + env(safe-area-inset-bottom));flex-direction:column}
+  .visita{grid-template-columns:1fr}
+  .visita-txt{padding:44px 20px 52px}
+  .visita-txt .etiqueta{margin-bottom:14px}
+  .visita-txt h2{font-size:34px;margin-bottom:28px}
+  .info{margin-bottom:28px}
+  .info>div{grid-template-columns:96px 1fr;padding:14px 0}
+  .info dd{font-size:14px}
+  .acoes{grid-template-columns:1fr;max-width:none}
+  .rodape-in{grid-template-columns:1fr;gap:0;padding:44px 20px 8px}
+  .rod-marca-bloco{padding-bottom:32px}
+  .rod-marca{font-size:20px}
+  .rod-col{border-top:1px solid var(--linha)}
+  .rod-col:last-child{border-bottom:1px solid var(--linha)}
+  .rod-col summary{pointer-events:auto;cursor:pointer;margin:0;min-height:56px;display:flex;align-items:center;justify-content:space-between}
+  .rod-col summary::after{content:"";width:11px;height:11px;background:linear-gradient(var(--tinta),var(--tinta)) center/11px 1px no-repeat,linear-gradient(var(--tinta),var(--tinta)) center/1px 11px no-repeat;transition:transform .3s}
+  .rod-col[open] summary::after{transform:rotate(45deg)}
+  .rod-col ul{padding:0 0 20px}
+  .rodape-base{padding:24px 20px calc(28px + env(safe-area-inset-bottom));flex-direction:column;gap:16px}
   .gaveta.esq{width:100%}
   .gaveta.dir{width:100%}
   .gaveta-cab{padding:0 8px 0 20px}

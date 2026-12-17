@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/catalogo.css?v=4">
+<link rel="stylesheet" href="css/catalogo.css?v=5">
 </head>
 <body>
 
@@ -85,15 +85,19 @@
       <div class="grade" id="grade"></div>
     </section>
 
-    <section class="loja-faixa" id="sobre">
-      <div class="loja-foto"><img id="loja-img" alt=""></div>
-      <div class="loja-txt">
+    <section class="visita" id="sobre">
+      <div class="visita-foto" id="visita-foto"><img id="loja-img" alt="" loading="lazy"></div>
+      <div class="visita-txt">
         <p class="etiqueta escura">A loja</p>
-        <h2>Atendimento de boutique, do provador ao WhatsApp</h2>
-        <p id="loja-desc" class="cinza"></p>
+        <h2 id="visita-titulo"></h2>
+        <dl class="info">
+          <div id="v-end-l"><dt>Endereço</dt><dd id="v-end"></dd></div>
+          <div id="v-hor-l"><dt>Horário</dt><dd id="v-hor"></dd></div>
+          <div id="v-whats-l"><dt>WhatsApp</dt><dd id="v-whats"></dd></div>
+        </dl>
         <div class="acoes">
           <a class="btn" id="btn-whats-faixa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
-          <a class="btn-out" href="#rodape">Como chegar</a>
+          <a class="btn-out" id="btn-mapa" href="#" target="_blank" rel="noopener">Como chegar</a>
         </div>
       </div>
     </section>
@@ -101,14 +105,26 @@
 
   <footer class="rodape" id="rodape">
     <div class="rodape-in">
-      <div><p class="rod-marca" id="rod-marca"></p><p class="cinza" id="rod-desc"></p></div>
-      <div><p class="rod-tit">Atendimento</p><p class="cinza" id="rod-whats"></p><p class="cinza" id="rod-horario"></p></div>
-      <div><p class="rod-tit">A loja</p><p class="cinza" id="rod-end"></p><p class="cinza" id="rod-cidade"></p></div>
-      <div><p class="rod-tit">Siga</p><a class="cinza" id="rod-insta" target="_blank" rel="noopener"></a></div>
+      <div class="rod-marca-bloco">
+        <p class="rod-marca" id="rod-marca"></p>
+        <p class="rod-desc" id="rod-desc"></p>
+      </div>
+      <details class="rod-col" id="rod-atend">
+        <summary>Atendimento</summary>
+        <ul><li id="rod-whats-li"><a id="rod-whats" target="_blank" rel="noopener"></a></li><li id="rod-horario"></li></ul>
+      </details>
+      <details class="rod-col" id="rod-loja">
+        <summary>Endereço</summary>
+        <ul><li id="rod-end"></li><li id="rod-mapa-li"><a id="rod-mapa" target="_blank" rel="noopener">Ver no mapa</a></li></ul>
+      </details>
+      <details class="rod-col" id="rod-siga">
+        <summary>Redes sociais</summary>
+        <ul><li><a id="rod-insta" target="_blank" rel="noopener"></a></li></ul>
+      </details>
     </div>
     <div class="rodape-base">
       <span id="rod-copy"></span>
-      <a class="by" href="painel.html" aria-label="Feito com Vitrinê">by <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo"></a>
+      <a class="by" href="painel.html" aria-label="Catálogo feito com Vitrinê">by <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo"></a>
     </div>
   </footer>
 </div>
@@ -162,7 +178,7 @@
 
 <div class="aviso" id="aviso" role="status" hidden></div>
 
-<script src="js/config.js?v=4"></script>
-<script src="js/catalogo.js?v=4"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/catalogo.js?v=5"></script>
 </body>
 </html>
