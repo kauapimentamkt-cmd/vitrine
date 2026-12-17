@@ -320,12 +320,20 @@
     f.elements.whatsapp.value = (L.whatsapp || '').replace(/^55/, '');
     $('.prefixo-txt', f).textContent = baseCatalogo.replace(/^https?:\/\//, '') + '?loja=';
     $$('.foto-campo', f).forEach((d) => { const u = L[d.dataset.campo]; $('.foto-prev', d).style.backgroundImage = u ? 'url("' + urlImg(u).replace(/"/g, '%22') + '")' : ''; });
+    f.elements.hero_foco.value = L.hero_foco == null ? 50 : L.hero_foco; previaFoco();
   }
+  function previaFoco() {
+    const f = $('#form-loja'), L = est.loja, u = L.hero_imagem_celular || L.hero_imagem, p = $('#foco-prev');
+    p.hidden = !u || !!L.hero_imagem_celular;
+    if (u) { p.style.backgroundImage = 'url("' + urlImg(u).replace(/"/g, '%22') + '")'; p.style.backgroundPosition = f.elements.hero_foco.value + '% center'; }
+    f.elements.hero_foco.closest('label').hidden = !L.hero_imagem || !!L.hero_imagem_celular;
+  }
+  $('#form-loja').elements.hero_foco.addEventListener('input', previaFoco);
   $$('.foto-campo input[type=file]').forEach((inp) => inp.addEventListener('change', async () => {
     const d = inp.closest('.foto-campo'), campo = d.dataset.campo, a = inp.files[0]; inp.value = ''; if (!a) return;
     avisar('Enviando foto…');
     try {
-      const url = await enviarFoto(a, campo === 'hero_imagem' ? 2200 : 1600, campo === 'logo_url');
+      const url = await enviarFoto(a, campo === 'hero_imagem' ? 2200 : 1800, campo === 'logo_url');
       const { error } = await sb.from('lojas').update({ [campo]: url }).eq('id', est.loja.id); if (error) throw error;
       est.loja[campo] = url; formLoja(); avisar('Foto atualizada');
     } catch (er) { avisar(traduzir(er)); }
@@ -333,7 +341,7 @@
   $('#form-loja').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target, el = $('#loja-erro'), reg = {};
     camposLoja.forEach((k) => { const v = f.elements[k].value.trim(); reg[k] = v || null; });
-    reg.slug = slugar(reg.slug); reg.whatsapp = normWhats(reg.whatsapp);
+    reg.slug = slugar(reg.slug); reg.whatsapp = normWhats(reg.whatsapp); reg.hero_foco = Math.max(0, Math.min(100, parseInt(f.elements.hero_foco.value, 10) || 50));
     if (reg.instagram) reg.instagram = reg.instagram.replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/.*$/, '');
     if (!reg.nome) return erro(el, 'O nome da loja é obrigatório.');
     if (!reg.slug || reg.slug.length < 3) return erro(el, 'O endereço do catálogo precisa ter pelo menos 3 letras.');

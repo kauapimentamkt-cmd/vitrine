@@ -203,12 +203,13 @@ button.btn{font-family:inherit}
   .marca{font-size:18px;letter-spacing:.2em;padding-left:.2em}
   .marca img{height:34px}
   .bolinha{top:6px;right:2px}
-  .hero{background:#fff}
-  .hero.sem-img{min-height:0}
-  .hero-sombra{display:none}
-  .hero-txt{position:static;color:var(--tinta);padding:30px 20px 6px}
-  .etiqueta{font-size:10px;margin-bottom:10px;color:var(--cinza)}
-  .hero .btn-linha{border-color:var(--tinta);color:var(--tinta)}
+  .hero{height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:480px;max-height:760px}
+  .hero picture{position:absolute;inset:0}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--foco,50%) center}
+  .hero.cel .hero-img{object-position:center}
+  .hero-sombra{background:linear-gradient(to top,rgba(20,18,15,.6),rgba(20,18,15,0) 50%)}
+  .hero-txt{bottom:40px}
+  .etiqueta{font-size:10px;margin-bottom:10px}
   .hero h1{font-size:46px;margin-bottom:20px}
   .btn-linha{height:46px;padding:0 26px;font-size:11px}
   .bloco{padding:44px 0 8px}

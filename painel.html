@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/painel.css?v=3">
+<link rel="stylesheet" href="css/painel.css?v=4">
 </head>
 <body>
 
@@ -152,9 +152,12 @@
           </div>
           <div class="fotos-loja">
             <div class="foto-campo" data-campo="hero_imagem"><span class="mini">Foto da capa</span><div class="foto-prev"></div><label class="btn-out pequeno">Trocar foto<input type="file" accept="image/*" hidden></label></div>
+            <div class="foto-campo" data-campo="hero_imagem_celular"><span class="mini">Capa no celular (vertical, opcional)</span><div class="foto-prev cel"></div><label class="btn-out pequeno">Trocar foto<input type="file" accept="image/*" hidden></label></div>
             <div class="foto-campo" data-campo="loja_imagem"><span class="mini">Foto da loja</span><div class="foto-prev"></div><label class="btn-out pequeno">Trocar foto<input type="file" accept="image/*" hidden></label></div>
             <div class="foto-campo" data-campo="logo_url"><span class="mini">Logo (opcional)</span><div class="foto-prev logo"></div><label class="btn-out pequeno">Trocar logo<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label></div>
           </div>
+          <label>Enquadramento da capa no celular <small class="cinza">(arraste para mostrar a pessoa da foto: esquerda ⟷ direita)</small><input type="range" name="hero_foco" min="0" max="100" step="1"></label>
+          <div class="foco-prev" id="foco-prev" aria-hidden="true"></div>
         </fieldset>
         <p class="erro" id="loja-erro" role="alert" hidden></p>
         <div class="barra-salvar"><button class="btn" type="submit">Salvar alterações</button></div>
@@ -202,7 +205,7 @@
 <div class="aviso" id="aviso" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js?v=3"></script>
-<script src="js/painel.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/painel.js?v=4"></script>
 </body>
 </html>
