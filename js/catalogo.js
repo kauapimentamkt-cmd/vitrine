@@ -86,8 +86,19 @@
     const ins = $('#rod-insta');
     if (L.instagram) { const u = L.instagram.replace(/^@/, ''); ins.textContent = '@' + u; ins.href = 'https://instagram.com/' + encodeURIComponent(u); } else ins.parentElement.hidden = true;
     $('#rod-copy').textContent = '© ' + new Date().getFullYear() + ' ' + L.nome;
+    instalavel(L);
     montarCats(); montarAbas(); montarGrade(); montarMenu(); atualizarSacola();
     $('#app').hidden = false;
+  }
+  // Ao adicionar à tela inicial, abre direto o catálogo desta loja.
+  function instalavel(L) {
+    $('#app-titulo').content = L.nome;
+    try {
+      const base = new URL('./', location.href).href;
+      const m = { name: L.nome + ' — Catálogo', short_name: L.nome.slice(0, 12), start_url: base + '?loja=' + L.slug, scope: base, display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF',
+        icons: [{ src: base + 'assets/img/icone-192.png', sizes: '192x192', type: 'image/png' }, { src: base + 'assets/img/icone-512.png', sizes: '512x512', type: 'image/png' }] };
+      $('#manifesto').href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
+    } catch (e) { /* mantém o manifesto padrão */ }
   }
   function formatarFone(n) {
     const d = String(n || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
@@ -147,17 +158,21 @@
 
   // ---------- painéis
   let aberto = null;
+  let rolagem = 0;
+  function travar() { if (document.body.classList.contains('travado')) return; rolagem = window.scrollY; document.body.style.top = -rolagem + 'px'; document.body.classList.add('travado'); }
+  function destravar() { if (!document.body.classList.contains('travado')) return; document.body.classList.remove('travado'); document.body.style.top = ''; window.scrollTo(0, rolagem); }
   function abrir(id) {
-    fechar(true);
+    const jaTravado = !!aberto;
+    if (aberto) { $('#' + aberto).hidden = true; $('#veu').hidden = true; aberto = null; }
     aberto = id; $('#' + id).hidden = false;
     if (id !== 'busca') $('#veu').hidden = false;
-    document.body.style.overflow = 'hidden';
+    if (!jaTravado) travar();
     if (id === 'busca') setTimeout(() => $('#campo-busca').focus(), 50);
   }
   function fechar(silencioso) {
     if (!aberto) return;
     $('#' + aberto).hidden = true; $('#veu').hidden = true; aberto = null;
-    document.body.style.overflow = '';
+    destravar();
   }
 
   // ---------- peça
@@ -173,7 +188,7 @@
       (p.esgotado ? '<span class="esgotado">Esgotado no momento</span>' : '') +
       (p.tamanhos && p.tamanhos.length ? '<p class="mini">Tamanho</p><div class="tams">' + p.tamanhos.map((t) => '<button class="tam' + (t === est.tam ? ' on' : '') + '" data-tam="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div>' : '') +
       (p.descricao ? '<p class="peca-desc">' + esc(p.descricao) + '</p>' : '') +
-      (p.esgotado ? '' : '<button class="btn" id="add">Adicionar à sacola</button>') +
+      '</div><div class="peca-info peca-acoes">' + (p.esgotado ? '' : '<button class="btn" id="add">Adicionar à sacola</button>') +
       (true ? '<a class="btn-out" id="pedir-um" target="_blank" rel="noopener" href="#">' + (p.esgotado ? 'Avise-me quando chegar' : 'Pedir esta peça no WhatsApp') + '</a>' : '') + '</div>';
     atualizarPedirUm();
     const tr = $('#trilho');
