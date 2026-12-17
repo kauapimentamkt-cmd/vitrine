@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Painel — Vitrinê</title>
+<link rel="icon" href="assets/img/vitrine-logo-escura.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+
+<div id="carregando" class="carregando"><span class="pulso"></span></div>
+
+<!-- ENTRAR / CRIAR CONTA -->
+<section id="tela-auth" class="auth" hidden>
+  <div class="auth-card">
+    <img src="assets/img/vitrine-logo-branca.png" alt="Vitrinê Catálogo" class="auth-logo">
+    <div class="auth-abas" role="tablist">
+      <button class="auth-aba on" data-modo="entrar" role="tab" aria-selected="true">Entrar</button>
+      <button class="auth-aba" data-modo="criar" role="tab" aria-selected="false">Criar conta</button>
+    </div>
+    <p class="teste" id="aviso-teste" hidden>7 dias grátis para testar. Sem cartão.</p>
+    <form id="form-auth" novalidate>
+      <label>E-mail<input type="email" id="auth-email" autocomplete="email" required></label>
+      <label>Senha<input type="password" id="auth-senha" autocomplete="current-password" minlength="6" required></label>
+      <p class="erro" id="auth-erro" role="alert" hidden></p>
+      <p class="ok" id="auth-ok" role="status" hidden></p>
+      <button class="btn branco" type="submit" id="auth-btn">Entrar</button>
+    </form>
+    <button class="lnk-claro" id="esqueci">Esqueci minha senha</button>
+  </div>
+</section>
+
+<!-- NOVA SENHA (link do e-mail) -->
+<section id="tela-senha" class="auth" hidden>
+  <div class="auth-card">
+    <img src="assets/img/vitrine-logo-branca.png" alt="Vitrinê Catálogo" class="auth-logo">
+    <h1 class="auth-tit">Crie uma nova senha</h1>
+    <form id="form-senha">
+      <label>Nova senha<input type="password" id="nova-senha" minlength="6" autocomplete="new-password" required></label>
+      <p class="erro" id="senha-erro" role="alert" hidden></p>
+      <button class="btn branco" type="submit">Salvar senha</button>
+    </form>
+  </div>
+</section>
+
+<!-- PRIMEIRO ACESSO -->
+<section id="tela-loja-nova" class="boas" hidden>
+  <div class="boas-in">
+    <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo" class="boas-logo">
+    <h1>Vamos montar sua vitrine</h1>
+    <p class="cinza">Só o básico agora. Fotos, peças e o resto você ajusta depois no painel.</p>
+    <form id="form-nova" class="form">
+      <label>Nome da loja<input id="nova-nome" maxlength="60" required placeholder="Ex.: Atelier Angra"></label>
+      <label>Endereço do catálogo
+        <span class="prefixo"><span id="nova-prefixo"></span><input id="nova-slug" maxlength="40" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="atelier-angra"></span>
+        <small class="cinza">Só letras minúsculas, números e hífen.</small>
+      </label>
+      <label>WhatsApp da loja (com DDD)<input id="nova-whats" inputmode="tel" required placeholder="(24) 99999-9999"></label>
+      <label>Cidade<input id="nova-cidade" maxlength="60" placeholder="Angra dos Reis — RJ"></label>
+      <p class="erro" id="nova-erro" role="alert" hidden></p>
+      <button class="btn" type="submit">Criar minha vitrine</button>
+    </form>
+    <button class="lnk" data-sair>Sair</button>
+  </div>
+</section>
+
+<!-- PAINEL -->
+<div id="tela-painel" class="painel" hidden>
+  <aside class="lateral">
+    <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo" class="lat-logo">
+    <p class="lat-loja" id="lat-loja"></p>
+    <nav class="lat-nav" aria-label="Seções do painel">
+      <button class="nav on" data-sec="pecas">Peças</button>
+      <button class="nav" data-sec="categorias">Categorias</button>
+      <button class="nav" data-sec="loja">Minha loja</button>
+      <button class="nav" data-sec="plano">Plano</button>
+    </nav>
+    <div class="lat-pe">
+      <a class="btn-out pequeno" id="ver-catalogo" target="_blank" rel="noopener">Ver catálogo</a>
+      <button class="lnk" data-sair>Sair</button>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <div class="faixa-status" id="faixa-status" hidden></div>
+
+    <!-- PEÇAS -->
+    <section class="sec" id="sec-pecas">
+      <div class="sec-cab">
+        <div><h1>Peças</h1><p class="cinza" id="resumo-pecas"></p></div>
+        <button class="btn" id="nova-peca">Nova peça</button>
+      </div>
+      <div class="filtros">
+        <input type="search" id="filtro-pecas" placeholder="Buscar peça" aria-label="Buscar peça">
+        <select id="filtro-cat" aria-label="Filtrar por categoria"></select>
+      </div>
+      <div id="lista-pecas" class="lista"></div>
+    </section>
+
+    <!-- CATEGORIAS -->
+    <section class="sec" id="sec-categorias" hidden>
+      <div class="sec-cab">
+        <div><h1>Categorias</h1><p class="cinza">Aparecem no menu, nas abas e nos cards da página inicial.</p></div>
+      </div>
+      <form id="form-cat" class="linha-add">
+        <input id="cat-nome" maxlength="40" placeholder="Nova categoria (ex.: Jeans)" aria-label="Nome da nova categoria" required>
+        <button class="btn" type="submit">Adicionar</button>
+      </form>
+      <div id="lista-cats" class="lista"></div>
+    </section>
+
+    <!-- LOJA -->
+    <section class="sec" id="sec-loja" hidden>
+      <div class="sec-cab"><div><h1>Minha loja</h1><p class="cinza">Tudo o que aparece no catálogo da sua loja.</p></div></div>
+      <form id="form-loja" class="form largo">
+        <fieldset>
+          <legend>Dados</legend>
+          <div class="duas">
+            <label>Nome da loja<input name="nome" maxlength="60" required></label>
+            <label>Endereço do catálogo<span class="prefixo"><span class="prefixo-txt"></span><input name="slug" maxlength="40" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></span></label>
+          </div>
+          <label>Descrição curta<textarea name="descricao" maxlength="300" rows="2"></textarea></label>
+          <div class="duas">
+            <label>WhatsApp (com DDD)<input name="whatsapp" inputmode="tel"></label>
+            <label>Instagram<input name="instagram" maxlength="40" placeholder="@sualoja"></label>
+          </div>
+          <div class="duas">
+            <label>Endereço<input name="endereco" maxlength="160"></label>
+            <label>Cidade<input name="cidade" maxlength="60"></label>
+          </div>
+          <label>Horário de atendimento<input name="horario" maxlength="80" placeholder="Seg a sáb, 9h às 19h"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Página inicial</legend>
+          <label>Faixa do topo<input name="faixa_topo" maxlength="90"></label>
+          <div class="duas">
+            <label>Texto pequeno da capa<input name="hero_etiqueta" maxlength="40"></label>
+            <label>Título da capa<input name="hero_titulo" maxlength="50"></label>
+          </div>
+          <div class="fotos-loja">
+            <div class="foto-campo" data-campo="hero_imagem"><span class="mini">Foto da capa</span><div class="foto-prev"></div><label class="btn-out pequeno">Trocar foto<input type="file" accept="image/*" hidden></label></div>
+            <div class="foto-campo" data-campo="loja_imagem"><span class="mini">Foto da loja</span><div class="foto-prev"></div><label class="btn-out pequeno">Trocar foto<input type="file" accept="image/*" hidden></label></div>
+            <div class="foto-campo" data-campo="logo_url"><span class="mini">Logo (opcional)</span><div class="foto-prev logo"></div><label class="btn-out pequeno">Trocar logo<input type="file" accept="image/png,image/jpeg,image/webp" hidden></label></div>
+          </div>
+        </fieldset>
+        <p class="erro" id="loja-erro" role="alert" hidden></p>
+        <div class="barra-salvar"><button class="btn" type="submit">Salvar alterações</button></div>
+      </form>
+    </section>
+
+    <!-- PLANO -->
+    <section class="sec" id="sec-plano" hidden>
+      <div class="sec-cab"><div><h1>Plano</h1><p class="cinza">Sua assinatura da Vitrinê.</p></div></div>
+      <div class="cartao-plano" id="cartao-plano"></div>
+    </section>
+  </main>
+</div>
+
+<!-- MODAL PEÇA -->
+<div class="modal" id="modal-peca" role="dialog" aria-modal="true" aria-labelledby="mp-titulo" hidden>
+  <div class="modal-caixa">
+    <div class="modal-cab"><h2 id="mp-titulo">Nova peça</h2><button class="ic" data-fechar-modal aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <form id="form-peca" class="form">
+      <div class="fotos-peca" id="fotos-peca"></div>
+      <label class="add-foto">+ Adicionar fotos<input type="file" id="mp-arquivos" accept="image/*" multiple hidden></label>
+      <small class="cinza">A primeira foto é a capa. Use fotos verticais (3:4) para ficar perfeito.</small>
+      <label>Nome da peça<input id="mp-nome" maxlength="80" required></label>
+      <div class="duas">
+        <label>Preço (R$)<input id="mp-preco" inputmode="decimal" required placeholder="189,90"></label>
+        <label>Preço antigo (opcional)<input id="mp-antigo" inputmode="decimal" placeholder="249,90"></label>
+      </div>
+      <label>Categoria<select id="mp-cat"></select></label>
+      <label>Tamanhos<input id="mp-tams" placeholder="P, M, G, GG"></label>
+      <div class="atalhos"><button type="button" data-tams="P, M, G, GG">P M G GG</button><button type="button" data-tams="36, 38, 40, 42, 44, 46">36 a 46</button><button type="button" data-tams="Único">Único</button><button type="button" data-tams="">Sem tamanho</button></div>
+      <label>Descrição<textarea id="mp-desc" maxlength="600" rows="4"></textarea></label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="mp-ativo" checked> Visível no catálogo</label>
+        <label class="check"><input type="checkbox" id="mp-esgotado"> Esgotado</label>
+      </div>
+      <p class="erro" id="mp-erro" role="alert" hidden></p>
+      <div class="modal-pe">
+        <button type="button" class="lnk perigo" id="mp-excluir" hidden>Excluir peça</button>
+        <button class="btn" type="submit" id="mp-salvar">Salvar peça</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>

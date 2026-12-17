@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Catálogo — Vitrinê</title>
+<link rel="icon" href="assets/img/vitrine-logo-escura.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/catalogo.css">
+</head>
+<body>
+
+<div id="carregando" class="carregando" aria-live="polite"><span class="pulso"></span></div>
+
+<div id="indisponivel" class="indisponivel" hidden>
+  <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo" class="indisp-logo">
+  <h1 id="indisp-titulo">Catálogo indisponível</h1>
+  <p id="indisp-texto">Esta loja não foi encontrada ou está temporariamente fora do ar.</p>
+</div>
+
+<div id="app" hidden>
+  <div class="faixa" id="faixa"></div>
+
+  <header class="topo">
+    <div class="topo-in">
+      <div class="topo-esq">
+        <button class="ic" id="btn-menu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><span class="so-desk">Menu</span>
+        </button>
+        <button class="ic so-desk" id="btn-busca-d" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Buscar</span>
+        </button>
+      </div>
+      <a href="#topo" class="marca" id="marca"></a>
+      <div class="topo-dir">
+        <a class="ic so-desk lnk" id="lnk-whats" href="#" target="_blank" rel="noopener">Fale conosco</a>
+        <button class="ic so-mob" id="btn-busca-m" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+        </button>
+        <button class="ic" id="btn-sacola" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="so-desk">Sacola</span><span class="bolinha" id="bolinha" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="topo">
+      <img id="hero-img" alt="" class="hero-img">
+      <div class="hero-sombra" aria-hidden="true"></div>
+      <div class="hero-txt">
+        <p class="etiqueta" id="hero-etiqueta"></p>
+        <h1 id="hero-titulo"></h1>
+        <div class="hero-acoes">
+          <a href="#novidades" class="btn-linha">Descobrir</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="categorias" hidden>
+      <div class="bloco-cab">
+        <h2>Explore as categorias</h2>
+        <button class="lnk-mini" data-cat="Tudo">Ver tudo</button>
+      </div>
+      <div class="cats" id="lista-cats"></div>
+    </section>
+
+    <section class="bloco" id="novidades">
+      <div class="nov-cab">
+        <h2 id="titulo-grade">Novidades</h2>
+        <div class="abas" id="abas" role="tablist"></div>
+      </div>
+      <p class="vazio" id="grade-vazia" hidden></p>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <section class="loja-faixa" id="sobre">
+      <div class="loja-foto"><img id="loja-img" alt=""></div>
+      <div class="loja-txt">
+        <p class="etiqueta escura">A loja</p>
+        <h2>Atendimento de boutique, do provador ao WhatsApp</h2>
+        <p id="loja-desc" class="cinza"></p>
+        <div class="acoes">
+          <a class="btn" id="btn-whats-faixa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn-out" href="#rodape">Como chegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="rodape">
+    <div class="rodape-in">
+      <div><p class="rod-marca" id="rod-marca"></p><p class="cinza" id="rod-desc"></p></div>
+      <div><p class="rod-tit">Atendimento</p><p class="cinza" id="rod-whats"></p><p class="cinza" id="rod-horario"></p></div>
+      <div><p class="rod-tit">A loja</p><p class="cinza" id="rod-end"></p><p class="cinza" id="rod-cidade"></p></div>
+      <div><p class="rod-tit">Siga</p><a class="cinza" id="rod-insta" target="_blank" rel="noopener"></a></div>
+    </div>
+    <div class="rodape-base">
+      <span id="rod-copy"></span>
+      <a class="by" href="painel.html" aria-label="Feito com Vitrinê">by <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo"></a>
+    </div>
+  </footer>
+</div>
+
+<!-- Fundo escuro dos painéis -->
+<div class="veu" id="veu" hidden></div>
+
+<!-- Menu -->
+<nav class="gaveta esq" id="menu" aria-label="Menu" hidden>
+  <div class="gaveta-cab"><button class="ic" data-fechar aria-label="Fechar menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="mini">Menu</span></div>
+  <div class="gaveta-corpo">
+    <div id="menu-cats"></div>
+    <div class="sep"></div>
+    <button class="menu-lnk" data-abrir="sacola">Minha sacola (<span class="n-sacola">0</span>)</button>
+    <a class="menu-lnk" id="menu-whats" href="#" target="_blank" rel="noopener">Fale conosco no WhatsApp</a>
+    <a class="menu-lnk" href="#rodape" data-fechar>A loja e endereço</a>
+  </div>
+  <div class="gaveta-pe">by <img src="assets/img/vitrine-logo-escura.png" alt="Vitrinê Catálogo"></div>
+</nav>
+
+<!-- Busca -->
+<div class="busca" id="busca" role="dialog" aria-label="Buscar peças" hidden>
+  <div class="busca-in">
+    <div class="busca-linha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <input id="campo-busca" type="search" placeholder="O que você procura?" aria-label="Buscar peças" autocomplete="off">
+      <button class="ic" data-fechar aria-label="Fechar busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="busca-sug"><p class="mini cinza">Mais buscados</p><div class="chips" id="chips"></div></div>
+    <p class="cinza" id="busca-info" hidden></p>
+    <div class="grade grade-busca" id="busca-res"></div>
+  </div>
+</div>
+
+<!-- Peça -->
+<aside class="gaveta dir" id="peca" aria-label="Detalhes da peça" hidden>
+  <div class="gaveta-cab"><span class="mini">Detalhes da peça</span><button class="ic" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="gaveta-corpo sem-pad" id="peca-corpo"></div>
+</aside>
+
+<!-- Sacola -->
+<aside class="gaveta dir" id="sacola" aria-label="Sacola" hidden>
+  <div class="gaveta-cab"><span class="mini">Sua sacola (<span class="n-sacola">0</span>)</span><button class="ic" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="gaveta-corpo" id="sacola-itens"></div>
+  <div class="sacola-pe" id="sacola-pe" hidden>
+    <div class="linha-total"><span>Subtotal</span><strong id="total"></strong></div>
+    <p class="mini-txt cinza">Entrega ou retirada combinada com a loja.</p>
+    <a class="btn cheio" id="btn-finalizar" href="#" target="_blank" rel="noopener">Finalizar pelo WhatsApp</a>
+  </div>
+</aside>
+
+<div class="aviso" id="aviso" role="status" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>
