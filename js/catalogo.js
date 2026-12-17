@@ -71,7 +71,7 @@
     $('#hero-etiqueta').textContent = L.hero_etiqueta || '';
     $('#hero-titulo').textContent = L.hero_titulo || L.nome;
     const hi = $('#hero-img');
-    if (L.hero_imagem) { hi.src = urlImg(L.hero_imagem); hi.alt = L.hero_titulo || L.nome; } else hi.hidden = true;
+    if (L.hero_imagem) { hi.src = urlImg(L.hero_imagem); hi.alt = L.hero_titulo || L.nome; } else { hi.hidden = true; $('#topo').classList.add('sem-img'); }
     const li = $('#loja-img');
     if (L.loja_imagem) { li.src = urlImg(L.loja_imagem); li.alt = 'Loja ' + L.nome; } else li.hidden = true;
     $('#loja-desc').textContent = 'Escolha suas peças por aqui, tire dúvidas de tamanho e finalize o pedido direto com a nossa equipe.';
