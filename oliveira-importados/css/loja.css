@@ -1,0 +1,26 @@
+/* Oliveira Importados no modelo original da Vitrinê. Aqui só ficam os ajustes desta loja. */
+:root{color-scheme:light}
+.hero{background:#0A0A0B}
+.hero-txt{bottom:6%}
+.hero .etiqueta:empty{display:none}
+.hero h1{font-size:clamp(34px,3.4vw,52px);line-height:1.05;margin-bottom:20px}
+.card-foto img,.peca-trilho img,.item-foto img{object-fit:cover}
+.grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fav{background:rgba(255,255,255,.8);border-radius:50%;top:8px;right:8px;width:40px;height:40px}
+.marca{display:flex;flex-direction:column;align-items:center;font-family:var(--sans);font-size:22px;font-weight:500;letter-spacing:.14em;line-height:1.1;padding-left:.14em}
+.marca small{font-size:11px;letter-spacing:.3em;padding-left:.16em;color:#2468A8}
+.visita-foto{min-height:900px;background:#0A0A0B}
+.visita-foto img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 60%}
+.visita-desc{margin:-20px 0 32px;font-size:16px;line-height:1.6;color:var(--cinza)}
+@media(max-width:760px){
+  .hero-txt{bottom:36px}
+  .hero h1{font-size:34px}
+  .marca{font-size:17px}
+  .marca small{font-size:9px}
+  .visita-foto{min-height:0;aspect-ratio:4/5}
+  .visita-desc{margin-top:-12px}
+  .cat span{font-size:22px}
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .peca-fotos{max-height:46svh}
+  .faixa{font-size:11px;letter-spacing:.04em}
+}
